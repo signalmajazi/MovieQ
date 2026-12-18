@@ -1,0 +1,74 @@
+name: Build NamaFilm APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'namafilm/app/**'
+      - '.github/workflows/build-app.yml'
+
+concurrency:
+  group: build-namafilm-apk
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install dependencies
+        working-directory: namafilm/app
+        run: npm ci --no-audit --no-fund
+
+      - name: Generate Android project (Expo prebuild)
+        working-directory: namafilm/app
+        env:
+          EXPO_NO_TELEMETRY: '1'
+        run: npx expo prebuild --platform android --no-install --clean
+
+      - name: Build release APK
+        working-directory: namafilm/app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Collect APK
+        run: |
+          mkdir -p dist-apk
+          cp namafilm/app/android/app/build/outputs/apk/release/app-release.apk dist-apk/namafilm-1.0.0.apk
+          ls -lh dist-apk
+
+      - name: Publish APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: namafilm-app-v1.0.0
+          name: نمافیلم اپ ۱.۰.۰ (اندروید)
+          overwrite_files: true
+          body: |
+            فایل APK اپلیکیشن نمافیلم (اندروید ۵.۰ و بالاتر).
+
+            - نسخه: ۱.۰.۰ (versionCode 1)
+            - بسته: com.namafilm.app
+            - نصب: فایل `namafilm-1.0.0.apk` را روی گوشی نصب کنید (نصب از منابع نامشخص را فعال کنید).
+            - آدرس سرور API را در بخش «تنظیمات» اپ وارد کنید.
+
+            این بیلد به‌صورت خودکار از پوشهٔ `namafilm/app` ساخته شده و با کلید دیباگ اندروید امضا شده است؛ برای انتشار در Google Play باید با کلید امضای اختصاصی خودتان امضا شود.
+          files: dist-apk/namafilm-1.0.0.apk
+          fail_on_unmatched_files: true
