@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "نمافیلم",
+    "slug": "namafilm",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "namafilm",
+    "backgroundColor": "#090b11",
+    "splash": {
+      "backgroundColor": "#090b11",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.namafilm.app"
+    },
+    "android": {
+      "package": "com.namafilm.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#090b11"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "extra": {
+      "apiBase": "https://example.com/wp-json/namafilm/v1/"
+    },
+    "plugins": []
+  }
+}

@@ -1,0 +1,55 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 2,
+	"settings": {
+		"appearanceTools": true,
+		"layout": {
+			"contentSize": "1240px",
+			"wideSize": "1440px"
+		},
+		"useRootPaddingAwareAlignments": true,
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "nf-bg", "name": "پس‌زمینه", "color": "#090b11" },
+				{ "slug": "nf-surface", "name": "سطح", "color": "#141a26" },
+				{ "slug": "nf-text", "name": "متن", "color": "#f6f7fb" },
+				{ "slug": "nf-muted", "name": "متن کم‌رنگ", "color": "#98a2b8" },
+				{ "slug": "nf-accent", "name": "طلایی", "color": "#f7b733" }
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"fontFamily": "\"Vazirmatn FD\", Tahoma, sans-serif",
+					"name": "وزیرمتن",
+					"slug": "vazirmatn"
+				}
+			],
+			"fontSizes": [
+				{ "slug": "small", "name": "کوچک", "size": "0.875rem" },
+				{ "slug": "medium", "name": "متوسط", "size": "1.0625rem" },
+				{ "slug": "large", "name": "بزرگ", "size": "1.5rem" },
+				{ "slug": "x-large", "name": "خیلی بزرگ", "size": "2.25rem" }
+			]
+		},
+		"spacing": {
+			"units": [ "px", "rem", "em", "%", "vw" ]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "#090b11",
+			"text": "#f6f7fb"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--vazirmatn)"
+		},
+		"elements": {
+			"link": {
+				"color": { "text": "#f7b733" }
+			}
+		}
+	}
+}

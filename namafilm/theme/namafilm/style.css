@@ -1,0 +1,17 @@
+/*
+Theme Name: NamaFilm
+Theme URI: https://github.com/signalmajazi/MovieQ
+Author: NamaFilm
+Author URI: https://github.com/signalmajazi/MovieQ
+Description: قالب اختصاصی و اورجینال فیلم و سریال با طراحی راست‌چین، پخش‌کننده داخلی، API آماده اپلیکیشن و کدنویسی امن. بدون وابستگی به افزونه‌های تجاری.
+Version: 1.0.0
+Requires at least: 6.4
+Tested up to: 6.7
+Requires PHP: 8.1
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: namafilm
+Tags: rtl-language-support, dark, film, entertainment, custom-menu, custom-logo, featured-images, translation-ready
+*/
+
+/* استایل‌های اصلی در assets/css/main.css بارگذاری می‌شوند. */
