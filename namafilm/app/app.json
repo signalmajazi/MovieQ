@@ -6,8 +6,10 @@
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "scheme": "namafilm",
+    "icon": "./assets/icon.png",
     "backgroundColor": "#090b11",
     "splash": {
+      "image": "./assets/splash-icon.png",
       "backgroundColor": "#090b11",
       "resizeMode": "contain"
     },
@@ -17,7 +19,9 @@
     },
     "android": {
       "package": "com.namafilm.app",
+      "versionCode": 1,
       "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#090b11"
       },
       "edgeToEdgeEnabled": true
